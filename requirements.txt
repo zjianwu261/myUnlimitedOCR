@@ -1,0 +1,9 @@
+# Unlimited OCR — Python Dependencies
+# 安装: pip install -r requirements.txt
+# PyTorch 需要单独安装: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+
+flask>=3.1
+transformers==4.57.1
+PyMuPDF>=1.24
+requests>=2.31
+huggingface_hub>=0.36

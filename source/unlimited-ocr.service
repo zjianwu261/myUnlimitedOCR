@@ -1,0 +1,21 @@
+[Unit]
+Description=Baidu Unlimited OCR API Service
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__PROJECT_DIR__
+ExecStart=__VENV_DIR__/bin/python3 __PROJECT_DIR__/source/server.py --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTORCH_ALLOC_CONF=expandable_segments:True
+Environment=HF_HOME=__PROJECT_DIR__/data
+
+# 安全加固
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
